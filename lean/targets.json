@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-233900-C948-EggeFishburnConjecture109",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation of length $n$ lists the integers $1,\\ldots,n$ once each. It contains a classical pattern $\\sigma$ if some subsequence has the same relative order as $\\sigma$, and avoids $\\sigma$ if it contains no such subsequence. A permutation $\\pi$ is Fishburn if there are no indices $i,j$ with $1\\le i$, $i+1<j\\le n$, and $\\pi_i=\\pi_j+1<\\pi_{i+1}$.\n\nWrite $F_n(2143,3124)$ for the Fishburn permutations of length $n$ avoiding both $2143$ and $3124$. Write $S_n(231,4123)$ for the permutations of length $n$ avoiding both $231$ and $4123$.\n\nEgge's conjecture asserts that for every integer $n\\ge1$,\n$$\n|F_n(2143,3124)|=|S_n(231,4123)|.\n$$",
+          "title": "Egge’s Conjecture 10.9 on Fishburn permutations avoiding 2143 and 3124",
+          "value": "The equality connects the enumeration of a class defined by both bivincular and classical avoidance to a classical permutation class whose generating tree and counting series are known."
+        },
+        "zh": {
+          "statement": "长为 $n$ 的置换是整数 $1,\\ldots,n$ 各出现一次的排列。若置换有一个与经典模式 $\\sigma$ 相对大小次序相同的子序列，就称它包含 $\\sigma$，否则称它避免 $\\sigma$。若不存在满足 $1\\le i$、$i+1<j\\le n$ 且 $\\pi_i=\\pi_j+1<\\pi_{i+1}$ 的下标 $i,j$，则称 $\\pi$ 为 Fishburn 置换。\n\n记 $F_n(2143,3124)$ 为同时避免 $2143$ 和 $3124$ 的长为 $n$ 的 Fishburn 置换集合。记 $S_n(231,4123)$ 为同时避免 $231$ 和 $4123$ 的长为 $n$ 的置换集合。\n\nEgge 的猜想断言，对每个整数 $n\\ge1$，\n$$\n|F_n(2143,3124)|=|S_n(231,4123)|.\n$$",
+          "title": "Egge 猜想 10.9：避免 2143 和 3124 的 Fishburn 置换",
+          "value": "该等式将同时受双相邻模式与经典模式限制的置换类计数，联系到已有生成树和计数级数的经典置换类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.9 (p. 36). Fishburn permutations and classical avoidance are defined in §1 (pp. 1–3).",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge posed the cardinality equality in Conjecture 10.9 of the 2022 preprint. Baxter and Pudwell (2015), Proposition 14, enumerated the classical right-hand class via an isomorphism of generating trees with 101- and 120-avoiding ascent sequences. Gil and Weiner enumerated each of the single-pattern Fishburn classes F_n(2143) and F_n(3124) by Catalan numbers. TrureTuring later formalized the full equality as FishburnTenNine.result at the cited commit.\n\nEric S. Egge 在 2022 年预印本的猜想 10.9 中提出基数等式。Baxter 与 Pudwell（2015）的命题 14 将右侧的经典置换类与避免 101 和 120 的上升序列类通过生成树同构联系起来，得到右侧计数。Gil 与 Weiner 证明两个分别只限制一个模式的 Fishburn 置换类 F_n(2143) 与 F_n(3124) 均由 Catalan 数计数。TrureTuring 随后在所引提交中以 FishburnTenNine.result 形式化证明了完整等式。",
+        "revision": "38563a93e435a5a770e986a23e1b4aaea4912eaf",
+        "sha256": "bcb4b4bf3889b20d0c71fa8042c28948bd1631d17d5815ebe305d96575ba88ee"
+      },
+      "state": "preparing",
+      "target_digest": "c9649cb48925c20f4faf70c543930ea185582949275be6f6c1ecd0d9985894a1"
+    }
+  }
 }
