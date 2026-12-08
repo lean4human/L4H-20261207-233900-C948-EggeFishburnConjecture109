@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the only candidate is [1]. At the excluded length n = 0 the unique candidate would be [].",
+      "clause": "permutation-domain",
+      "conclusion": "Both classes use the same one-line permutation domain.",
+      "definitions": "List.range′ 1 n has length n and lists exactly 1,…,n. List.Perm preserves multiplicities while permitting arbitrary ordering.",
+      "dependencies": "Each avoidance set is contained in the finite set of list permutations of List.range′ 1 n, so Set.ncard is ordinary natural cardinality.",
+      "hypotheses": "Both sets require the word to permute the range list. The single outer length hypothesis is 1 ≤ n.",
+      "nonvacuity": "The increasing permutation is in both classes for every positive n. It has no descents, and each of the four forbidden classical patterns has a descent.",
+      "quantifiers": "For each n both membership predicates range over word : List ℕ.",
+      "scope_and_credit": "Egge §1 p. 3 defines S_n using “the set of permutations of length n”. The frozen assumption summary spells ldots without its LaTeX backslash. The main statement explicitly gives the domain 1,…,n, and both current localized assumption fields render the ellipsis correctly. https://arxiv.org/html/2208.01484v1#S1.p9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mapped list has the pattern length, so classical avoidance below that length holds automatically.",
+      "clause": "classical-containment",
+      "conclusion": "Negated occurs is exactly the absence of a classical subsequence occurrence.",
+      "definitions": "For each displayed pattern, the maximum is the length k and all ranks 1,…,k occur once. The map followed by Sublist gives a matching relative order. Conversely sort the values in any matching subsequence to recover the map on 1,…,k, with arbitrary values outside that interval.",
+      "dependencies": "Mathlib List.foldr, max, List.map and List.Sublist. A sublist can use positions with gaps.",
+      "hypotheses": "Each chosen rank value already occurs in the mapped subsequence because all ranks occur in the pattern. Thus the explicit membership conjunct gives the same condition.",
+      "nonvacuity": "The word [2,3,1] contains 231 using the identity rank map, whereas an increasing word avoids 231.",
+      "quantifiers": "Containment existentially chooses a map increasing on the consecutive ranks. Both classes universally require non-containment of every pattern in their respective lists.",
+      "scope_and_credit": "Egge §1 p. 3 defines containment via “a subsequence with the same length and relative order” and avoidance by absence of containment. https://arxiv.org/html/2208.01484v1#S1.p9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths one and two there is no index triple. The final position j = n−1 is tested whenever the first two positions precede it.",
+      "clause": "fishburn-condition",
+      "conclusion": "Negation forbids precisely the bivincular pattern (231,{1},{1}).",
+      "definitions": "The first two positions are adjacent. The equality fixes the first entry to be one more than the last. Substituting this equality into the inequality yields π_{j+1}>π_j in paper notation.",
+      "dependencies": "Natural successor, strict order, List.length and in-range List.getD.",
+      "hypotheses": "The length bound on j and i+1<j keep all three getD calls in range.",
+      "nonvacuity": "Increasing permutations satisfy the condition. The word [2,3,1] violates it at i=0 and j=2.",
+      "quantifiers": "Lean tests every natural pair i,j with i+1<j<word.length. The paper’s one-based pair j,k becomes j−1,k−1.",
+      "scope_and_credit": "Egge §1 p. 1 names the forbidden subsequence π_j, π_{j+1}, π_k “for which j + 1 < k, π_j = π_k + 1, and π_{j+1} > π_j.” https://arxiv.org/html/2208.01484v1#S1.p1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths below four both classical avoidance conditions hold automatically, and the Fishburn condition still applies.",
+      "clause": "fishburn-pair",
+      "conclusion": "The left ncard counts F_n(2143,3124).",
+      "definitions": "fishburnAvoiders conjoins List.Perm of the range, isFishburn and the classical avoidance predicate.",
+      "dependencies": "Target.lean lines 5–17 and 25–28.",
+      "hypotheses": "The permutation, Fishburn condition and both classical avoidances are required on this side.",
+      "nonvacuity": "3142 is a Fishburn example in Egge §1 and is distinct from both length-four patterns, so it belongs to the left set.",
+      "quantifiers": "Membership requires ¬ occurs pattern word for all members of the displayed two-element list.",
+      "scope_and_credit": "Egge §1 p. 3 defines F_n by the Fishburn condition and avoidance of each listed pattern. Conjecture 10.9 specifies 2143 and 3124. The separate Catalan counts of Gil and Weiner are background. https://arxiv.org/html/2208.01484v1#S10.Thmtheorem9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two patterns can first occur at lengths three and four, respectively.",
+      "clause": "classical-pair",
+      "conclusion": "The right ncard counts S_n(231,4123).",
+      "definitions": "classicalAvoiders conjoins List.Perm of the range and the classical avoidance predicate.",
+      "dependencies": "Target.lean lines 5–10 and 20–22.",
+      "hypotheses": "Each word is a length-n permutation that avoids 231 and 4123 classically.",
+      "nonvacuity": "The increasing word avoids both. At n = 4, 3142 is excluded by its subsequence 3,4,2 of pattern 231.",
+      "quantifiers": "Membership demands avoidance of every pattern in the displayed two-element list.",
+      "scope_and_credit": "Egge §1 p. 3 defines S_n by avoidance of each listed pattern. Baxter and Pudwell Proposition 14 count this side via ascent sequences avoiding 101 and 120. Conjecture 10.12 reuses the right side with a different Fishburn pair and includes n = 0. https://arxiv.org/html/2208.01484v1#S10.p13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 is included and gives one word in each class. n = 0 lies outside the conjecture. The Fishburn triple and 231 can first occur at length three. The remaining three patterns can first occur at length four.",
+      "clause": "positive-length-cardinality",
+      "conclusion": "Lean equates the finite cardinalities of exactly the two classes in the paper’s displayed equality.",
+      "definitions": "Each avoidance set is contained in the finite set of list permutations of List.range′ 1 n, so Set.ncard is ordinary natural cardinality.",
+      "dependencies": "The frozen file imports Mathlib. Finiteness and the full bound on n follow from the stated encoding.",
+      "hypotheses": "1 ≤ n is the only outer hypothesis. Permutation membership and avoidance are conditions on the counted classes.",
+      "nonvacuity": "The increasing permutation is in both classes for every positive n. It has no descents, and each of the four forbidden classical patterns has a descent.",
+      "quantifiers": "The natural n with antecedent 1 ≤ n ranges over all positive integer lengths without an upper bound.",
+      "scope_and_credit": "Conjecture 10.9 (§10, p. 36) reads “For all n ≥ 1,” followed by |F_n(2143,3124)| = |S_n(231,4123)|. https://arxiv.org/html/2208.01484v1#S10.Thmtheorem9",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b5a6069e4ba289ae4203ca0f5f03998386461eac1413307ba9c6c8b89486ba2",
+  "repository": "lean4human/L4H-20261207-233900-C948-EggeFishburnConjecture109",
+  "reviewer_operation": "site-review-T3grwX1KYHeVG9XoYdM-k40V0bKxj5RTQDyLD19ykYQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Egge gives one equation at every n ≥ 1. Section 1 supplies the permutation, relative-order subsequence, Fishburn and avoidance-class definitions. Both sides, all four patterns, the permitted lengths and the kind of equality are present. At n = 4 the equal counts are 13 but the classes differ on 3142, consistent with the discussion after the conjecture. The frozen assumption summary spells ldots without its LaTeX backslash. The main statement explicitly gives the domain 1,…,n, and both current localized assumption fields render the ellipsis correctly. https://arxiv.org/html/2208.01484v1#S10.Thmtheorem9",
+  "source_digest": "bcb4b4bf3889b20d0c71fa8042c28948bd1631d17d5815ebe305d96575ba88ee",
+  "target_id": "proposition"
+}
